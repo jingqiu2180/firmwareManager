@@ -1,0 +1,318 @@
+{
+  "product": {
+    "name": "智能固件管理助手",
+    "vision": "用自然语言交互重新定义机房固件管理，让运维人员像对话一样管理服务器固件",
+    "positioning": "浪潮InManage的智能平替，核心差异是交互体验",
+    "targetCustomer": "自建机房的企业运维团队，设备规模数百到上千台",
+    "deployment": "单租户私有化部署，内网环境运行"
+  },
+  "coreDifferentiators": [
+    {
+      "name": "自然语言驱动",
+      "description": "用户说人话，智能体理解意图并执行，无需学习复杂界面",
+      "example": "用户: 把A区所有服务器BIOS升到最新版 → 智能体: 已识别12台设备，生成升级方案"
+    },
+    {
+      "name": "主动智能推送",
+      "description": "智能体主动发现风险和优化机会，推送建议",
+      "example": "智能体主动: 发现5台设备固件存在高危漏洞，建议升级"
+    },
+    {
+      "name": "对话式决策辅助",
+      "description": "复杂场景下，智能体帮用户分析风险、推荐方案",
+      "example": "用户: 这些能升吗？→ 智能体: 根据日志分析，12台低风险，3台建议等待低峰期"
+    }
+  ],
+  "iterations": [
+    {
+      "phase": "MVP",
+      "name": "基础可用版",
+      "goal": "能用对话完成基本固件管理操作",
+      "features": [
+        {
+          "id": "FW-001",
+          "title": "设备自动发现",
+          "description": "通过IPMI/Redfish协议扫描网段，自动发现服务器设备，识别型号、厂商、当前固件版本",
+          "priority": "P0",
+          "acceptanceCriteria": [
+            "支持IPMI和Redfish两种协议",
+            "可配置扫描网段范围",
+            "自动识别设备型号、序列号、固件版本",
+            "支持手动添加/删除设备",
+            "设备清单可导出"
+          ]
+        },
+        {
+          "id": "FW-002",
+          "title": "固件库管理",
+          "description": "管理固件文件，支持上传、版本标记、兼容性标注",
+          "priority": "P0",
+          "acceptanceCriteria": [
+            "支持上传固件文件",
+            "支持标记固件类型（BIOS/BMC/网卡等）",
+            "支持标记适用设备型号",
+            "支持标记版本号和发布日期",
+            "提供浪潮官网下载链接提示",
+            "固件文件可删除/替换"
+          ]
+        },
+        {
+          "id": "FW-003",
+          "title": "固件升级执行",
+          "description": "执行固件升级，支持单台和批量操作。涉及设备重启的操作需输入操作密码二次确认",
+          "priority": "P0",
+          "acceptanceCriteria": [
+            "支持选择设备并匹配固件",
+            "显示当前版本与目标版本对比",
+            "支持单台升级和批量升级",
+            "实时显示升级进度",
+            "升级失败有明确错误提示",
+            "升级过程可中止",
+            "涉及BMC重启或设备重启的操作需输入操作密码二次确认",
+            "最大支持同时升级1000台设备"
+          ]
+        },
+        {
+          "id": "FW-004",
+          "title": "基础对话交互",
+          "description": "支持自然语言查询设备状态、执行升级操作",
+          "priority": "P0",
+          "acceptanceCriteria": [
+            "支持自然语言查询设备列表",
+            "支持自然语言查询设备详情",
+            "支持自然语言查询固件版本",
+            "支持自然语言发起升级任务",
+            "对话上下文保持多轮",
+            "支持操作确认机制"
+          ]
+        },
+        {
+          "id": "FW-005",
+          "title": "设备日志采集",
+          "description": "采集服务器日志，为后续智能分析提供数据",
+          "priority": "P1",
+          "acceptanceCriteria": [
+            "支持从设备采集系统日志",
+            "支持配置采集频率",
+            "日志可存储和检索",
+            "日志保留策略可配置"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "V1.1",
+      "name": "策略增强版",
+      "goal": "增加升级策略和基础智能",
+      "features": [
+        {
+          "id": "FW-006",
+          "title": "灰度发布支持",
+          "description": "支持按比例或按批次灰度升级",
+          "priority": "P1",
+          "acceptanceCriteria": [
+            "支持配置灰度比例",
+            "支持配置批次数量",
+            "每批完成后可确认继续或暂停",
+            "失败自动停止后续批次"
+          ]
+        },
+        {
+          "id": "FW-007",
+          "title": "维护窗口设置",
+          "description": "配置允许执行升级的时间窗口",
+          "priority": "P1",
+          "acceptanceCriteria": [
+            "支持配置维护窗口时间段",
+            "非窗口时间禁止执行升级",
+            "支持多个窗口配置",
+            "升级任务可预约到窗口执行"
+          ]
+        },
+        {
+          "id": "FW-008",
+          "title": "升级回滚机制",
+          "description": "升级失败或异常时支持回滚（待定，需调研技术可行性）",
+          "priority": "P1",
+          "status": "待定",
+          "acceptanceCriteria": [
+            "升级前自动备份当前固件配置",
+            "支持一键回滚到升级前版本",
+            "回滚操作有日志记录"
+          ],
+          "note": "部分固件（如BIOS）可能不支持回滚，需与设备厂商确认技术可行性"
+        }
+      ]
+    },
+    {
+      "phase": "V1.5",
+      "name": "智能增强版",
+      "goal": "基于日志的智能推荐和主动推送",
+      "features": [
+        {
+          "id": "FW-009",
+          "title": "日志异常检测",
+          "description": "分析设备日志，检测异常模式",
+          "priority": "P2",
+          "acceptanceCriteria": [
+            "自动分析日志中的异常模式",
+            "标记可能需要固件升级的设备",
+            "异常检测结果可视化展示"
+          ]
+        },
+        {
+          "id": "FW-010",
+          "title": "智能升级推荐",
+          "description": "基于设备状态推荐升级方案",
+          "priority": "P2",
+          "acceptanceCriteria": [
+            "根据日志分析推荐升级时机",
+            "根据设备型号推荐稳定固件版本",
+            "展示推荐理由和风险等级"
+          ]
+        },
+        {
+          "id": "FW-011",
+          "title": "主动风险推送",
+          "description": "主动发现风险并推送告警",
+          "priority": "P2",
+          "acceptanceCriteria": [
+            "检测到高危风险时主动推送",
+            "支持配置推送渠道",
+            "推送内容包含风险详情和处理建议"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "V2.0",
+      "name": "预测分析版",
+      "goal": "故障预测和成功率预测",
+      "features": [
+        {
+          "id": "FW-012",
+          "title": "升级成功率预测",
+          "description": "预测升级任务的成功率",
+          "priority": "P3",
+          "acceptanceCriteria": [
+            "基于历史数据预测成功率",
+            "展示可能失败的风险点",
+            "提供降低风险的建议"
+          ]
+        },
+        {
+          "id": "FW-013",
+          "title": "故障预测",
+          "description": "预测设备可能出现的故障",
+          "priority": "P3",
+          "acceptanceCriteria": [
+            "基于日志预测潜在故障",
+            "提前预警可能故障的设备",
+            "提供预防性维护建议"
+          ]
+        }
+      ]
+    }
+  ],
+  "technicalConstraints": {
+    "protocols": ["IPMI", "Redfish"],
+    "deployment": "单租户私有化部署",
+    "network": "内网环境",
+    "scale": {
+      "maxDevices": 1000,
+      "concurrentUpgrade": 1000,
+      "description": "最大同时管理、查询和升级1000台设备"
+    },
+    "firmwareSource": "用户手动下载上传",
+    "deviceCompatibility": {
+      "mvp": ["浪潮 M7 平台", "浪潮 M8 平台"],
+      "future": ["浪潮定制机型", "其他厂商平台"]
+    },
+    "firmwareTypes": {
+      "mvp": ["BMC", "BIOS"],
+      "future": ["网卡固件", "RAID卡固件", "电源固件"]
+    }
+  },
+  "securityPolicies": {
+    "operationPassword": {
+      "description": "涉及设备重启的操作需要输入操作密码二次确认",
+      "triggers": ["BMC重启", "设备重启", "BIOS升级后重启"],
+      "complexity": {
+        "minLength": 8,
+        "requirements": ["至少1个大写字母", "至少1个小写字母", "至少1个数字", "至少1个特殊字符"]
+      }
+    },
+    "rollback": {
+      "status": "待定",
+      "note": "回滚机制需进一步调研技术可行性"
+    }
+  },
+  "constraints": {
+    "firmwareFile": {
+      "maxSize": "150MB",
+      "note": "单个固件文件大小不超过150MB"
+    },
+    "logCollection": {
+      "sources": ["BMC系统日志", "系统事件日志(SEL)", "审计日志"],
+      "frequency": "每天一次",
+      "note": "默认每天采集一次，可配置"
+    }
+  },
+  "risks": [
+    {
+      "id": "RISK-001",
+      "description": "固件升级失败可能导致设备不可用",
+      "mitigation": "升级前备份配置，提供回滚机制，支持灰度发布降低风险",
+      "severity": "高"
+    },
+    {
+      "id": "RISK-002",
+      "description": "IPMI/Redfish协议兼容性问题",
+      "mitigation": "MVP阶段重点测试主流厂商（浪潮、Dell、H3C），建立兼容性矩阵",
+      "severity": "中"
+    },
+    {
+      "id": "RISK-003",
+      "description": "大规模并发升级对网络和存储的压力",
+      "mitigation": "支持限流和分批执行，监控资源占用",
+      "severity": "中"
+    },
+    {
+      "id": "RISK-004",
+      "description": "智能推荐的准确性依赖日志数据质量",
+      "mitigation": "提供日志质量检查，智能功能标注置信度",
+      "severity": "低"
+    }
+  ],
+  "nonFunctionalRequirements": [
+    {
+      "category": "性能",
+      "requirement": "支持同时管理上千台设备",
+      "metric": "设备列表加载 < 3秒，单台升级状态刷新 < 1秒"
+    },
+    {
+      "category": "安全",
+      "requirement": "私有化部署，数据不出内网",
+      "metric": "所有数据存储在本地，无外网请求"
+    },
+    {
+      "category": "可用性",
+      "requirement": "升级过程可监控、可中止、可回滚",
+      "metric": "升级成功率 > 95%，失败可回滚"
+    },
+    {
+      "category": "易用性",
+      "requirement": "新用户10分钟内完成首次升级",
+      "metric": "提供引导流程，关键操作有提示"
+    }
+  ],
+  "outOfScope": [
+    "交换机、存储设备的固件管理（后期扩展）",
+    "多云/混合云环境管理",
+    "SaaS多租户模式",
+    "自动从厂商官网拉取固件"
+  ],
+  "createdAt": "2026-03-11",
+  "createdBy": "王帅",
+  "status": "待评审"
+}
